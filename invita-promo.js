@@ -29,6 +29,10 @@
     '.ix-promo-q1{font-style:italic;font-size:15px;line-height:1.3;letter-spacing:.01em}' +
     '.ix-promo-q2{font-size:12px;line-height:1.35;color:' + t.suave + ';letter-spacing:.02em}' +
     '.ix-promo-cta{margin-top:3px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:' + t.oro + '}' +
+    '.ix-promo-logo{display:block;margin:12px auto 0;padding:4px 10px;min-height:44px;border:0;background:transparent;cursor:pointer;opacity:.9;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .2s}' +
+    '.ix-promo-logo:hover{opacity:1;transform:scale(1.03)}.ix-promo-logo:focus-visible{outline:2px solid ' + t.oro + ';outline-offset:3px;border-radius:8px}' +
+    '.ix-promo-logo img{display:block;width:92px;height:auto}' +
+    '.ix-promo-card-logo{display:block;width:104px;height:auto;margin:0 auto 2px}' +
     '.ix-promo-firma{margin:10px 0 0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:' + t.suave + ';opacity:.85}' +
     '.ix-promo-velo{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:' + t.velo + ';-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}' +
     '.ix-promo-velo[hidden]{display:none}.ix-promo-velo.is-open{opacity:1}' +
@@ -36,7 +40,7 @@
     '.ix-promo-velo.is-open .ix-promo-card{transform:none}.ix-promo-card:focus{outline:none}' +
     '.ix-promo-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;color:' + t.suave + ';font:22px/1 ' + t.fuente + ';cursor:pointer}' +
     '.ix-promo-orn{color:' + t.oro + ';font-size:13px;letter-spacing:.4em}' +
-    '.ix-promo-card h2{margin:8px 0 6px;font:italic 400 21px/1.25 ' + t.fuente + '}' +
+    '.ix-promo-card h2{margin:6px 0 6px;font:italic 400 21px/1.25 ' + t.fuente + '}' +
     '.ix-promo-card p{margin:0 0 18px;color:' + t.suave + ';font-size:13px;line-height:1.5}' +
     '.ix-promo-acc{display:flex;flex-direction:column;gap:10px}' +
     '.ix-promo-a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;font:600 12px/1.2 ' + t.fuente + ';letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}' +
@@ -82,7 +86,8 @@
       '<span class="ix-promo-q1">¿Te gustó esta invitación?</span>' +
       '<span class="ix-promo-q2">¿Necesitas una invitación digital?</span>' +
       '<span class="ix-promo-cta">Cotiza la tuya</span></button>' +
-      '<p class="ix-promo-firma">Invita Xalapa</p>';
+      '<button type="button" class="ix-promo-logo" aria-haspopup="dialog" aria-label="Invita Xalapa · invitaciones digitales">' +
+      '<img src="assets/invita-xalapa-logo.webp" alt="Invita Xalapa" width="360" height="265" loading="lazy" decoding="async"></button>';
     col.appendChild(bloque);
 
     velo = document.createElement('div');
@@ -90,7 +95,7 @@
     velo.setAttribute('role', 'dialog'); velo.setAttribute('aria-modal', 'true'); velo.setAttribute('aria-labelledby', 'ix-promo-t');
     velo.innerHTML = '<div class="ix-promo-card" tabindex="-1">' +
       '<button type="button" class="ix-promo-x" aria-label="Cerrar">×</button>' +
-      '<div class="ix-promo-orn" aria-hidden="true">✦ ✦ ✦</div>' +
+      '<img class="ix-promo-card-logo" src="assets/invita-xalapa-logo.webp" alt="Invita Xalapa" width="360" height="265" loading="lazy" decoding="async">' +
       '<h2 id="ix-promo-t">Tu invitación digital</h2>' +
       '<p>Diseños como este para bodas, XV años y bautizos. Conoce los paquetes o escríbenos.</p>' +
       '<div class="ix-promo-acc">' +
@@ -100,6 +105,7 @@
     document.body.appendChild(velo);
 
     bloque.querySelector('.ix-promo-btn').addEventListener('click', abrir);
+    bloque.querySelector('.ix-promo-logo').addEventListener('click', abrir);
     velo.querySelector('.ix-promo-x').addEventListener('click', cerrar);
     velo.addEventListener('click', function (e) { if (e.target === velo) cerrar(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !velo.hidden) cerrar(); });
