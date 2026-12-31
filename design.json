@@ -287,8 +287,8 @@
               "opacity": 100,
               "cd": {
                 "style": "elegant",
-                "targetUtc": "2026-12-19T20:00:00.000Z",
-                "date": "2026-12-19",
+                "targetUtc": "2027-12-18T20:00:00.000Z",
+                "date": "2027-12-18",
                 "time": "14:00",
                 "timezone": "America/Mexico_City",
                 "active": true,
@@ -345,9 +345,9 @@
               "fill": "#ae504c",
               "stroke": "none",
               "strokeWidth": 0,
-              "text": "19 de Diciembre 2026",
+              "text": "18 de Diciembre 2027",
               "lines": [
-                "19 de Diciembre 2026"
+                "18 de Diciembre 2027"
               ],
               "textMode": "point",
               "fontFamily": "Georgia",

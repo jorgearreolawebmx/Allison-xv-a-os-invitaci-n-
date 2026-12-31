@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PASSWORD = 'allison12345';
-  var WA_NUMBER = '2284104065';
+  var WA_NUMBER = '9613805924';
   var $ = function (s, root) { return (root || document).querySelector(s); };
   var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
   var esc = function (s) { return String(s == null ? '' : s); };
@@ -407,7 +407,7 @@
 
     // Confirmación de asistencia por WhatsApp (invitación individual o anterior sin backend).
     function openRsvp() {
-      if (generalPass) { openGeneralRsvp(); return; }
+      if (generalPass && BACKEND) { openGeneralRsvp(); return; }
       if (serverGuest) { openServerRsvp(); return; }
       var box = el('div', 'allison-form'); box.appendChild(el('h2', '', 'CONFIRMA TU ASISTENCIA'));
       var f = makeField('Nombre del invitado', 'Escribe tu nombre'); if (guestName) f.input.value = guestName;
